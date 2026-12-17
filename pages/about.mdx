@@ -1,0 +1,48 @@
+---
+title: About
+description: Short description of the Blog Platform API.
+---
+
+# About the Blog Platform API
+
+**Blog Platform API** (version **1.0.0**) is a REST API of an educational blog platform. It
+lets a client manage **articles** and the **comments** left under them. The API is described
+with the OpenAPI 3.0.3 standard; the full document is available in the
+[API Reference](/api).
+
+## Resources
+
+| Resource | Description | Main operations |
+|----------|-------------|-----------------|
+| **Article** | A blog article with a title, text, tags and a lifecycle status (`draft`, `published`, `archived`) | list, create, get, update, delete, publish, archive |
+| **Comment** | A comment under a published article | list, create, get, edit, delete, like |
+| **Statistics** | Aggregated numbers about articles, comments and views | get |
+
+## Business rules
+
+- A new article is created as a `draft` and becomes visible to everyone after it is **published**.
+- Only **published** articles can be commented on.
+- An **archived** article can be neither edited nor published again.
+- Deleting an article also deletes all of its comments.
+- A comment can be edited or deleted only by its author.
+- Title length is 5 to 120 characters, comment length is up to 500 characters.
+
+## Conventions
+
+- JSON (`application/json`), property names in `camelCase`, dates in ISO 8601 (UTC).
+- Lists are paginated with the `page` and `perPage` query parameters.
+- Errors use one `Error` object: `code`, `message`, optional `details`.
+- Typical status codes: `200`, `201`, `204`, `400`, `401`, `403`, `404`, `409`.
+
+## Servers
+
+| Environment | URL |
+|-------------|-----|
+| Production (illustrative) | `https://api.blogplatform.example/v1` |
+| Local development | `http://localhost:8000/v1` |
+
+## Related links
+
+- [Installation](/installation) of the Python SDK
+- [Authorization](/authorization) with a JWT bearer token
+- License: MIT

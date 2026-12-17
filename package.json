@@ -1,0 +1,17 @@
+{
+  "name": "blog-platform-api-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Documentation site for the Blog Platform REST API (Zudoku + OpenAPI)",
+  "scripts": {
+    "dev": "zudoku dev",
+    "build": "zudoku build",
+    "preview": "zudoku preview"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zudoku": "^0.94.1"
+  }
+}

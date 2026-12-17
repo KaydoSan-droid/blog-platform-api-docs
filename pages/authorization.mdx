@@ -1,0 +1,73 @@
+---
+title: Authorization
+description: How to authorize requests to the Blog Platform API with a JWT bearer token.
+---
+
+# Authorization
+
+The API uses **HTTP Bearer authentication with a JWT** (the `bearerAuth` security scheme
+in the [OpenAPI document](/api)). Send the access token in the `Authorization` header:
+
+```http
+Authorization: Bearer <token>
+```
+
+## Which requests need a token
+
+| Access | Requests |
+|--------|----------|
+| **Public** (token is optional) | `GET /articles`, `GET /articles/{articleId}`, `GET /articles/{articleId}/comments`, `GET /comments/{commentId}`, `GET /statistics` |
+| **Token required** | `POST /articles`, `PATCH /articles/{articleId}`, `DELETE /articles/{articleId}`, `POST /articles/{articleId}/publish`, `POST /articles/{articleId}/archive`, `POST /articles/{articleId}/comments`, `PATCH /comments/{commentId}`, `DELETE /comments/{commentId}`, `POST /comments/{commentId}/likes` |
+
+Anonymous clients see only **published** articles. An authenticated author can also request
+their `draft` and `archived` articles.
+
+## Example with curl
+
+```bash
+curl -X POST https://api.blogplatform.example/v1/articles \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Documenting Python code", "content": "Text of the article", "author": "Olena"}'
+```
+
+## Example with the Python SDK
+
+Pass the token to `Configuration`; the SDK adds the `Authorization` header to every request.
+
+```python
+import blog_platform_sdk as sdk
+
+configuration = sdk.Configuration(
+    host="https://api.blogplatform.example/v1",
+    access_token="<token>",
+)
+
+with sdk.ApiClient(configuration) as client:
+    articles = sdk.ArticlesApi(client)
+
+    article = articles.create_article(
+        sdk.ArticleCreate(
+            title="Documenting Python code",
+            content="Text of the article",
+            author="Olena",
+            tags=["python", "docs"],
+        )
+    )
+    articles.publish_article(article.id)
+
+    comments = sdk.CommentsApi(client)
+    comments.create_comment(
+        article.id,
+        sdk.CommentCreate(author="Igor", text="Very useful article!"),
+    )
+```
+
+## Authorization errors
+
+| Status | Meaning |
+|--------|---------|
+| `401 Unauthorized` | The token is missing, invalid or expired |
+| `403 Forbidden` | The token is valid, but the action is not allowed, for example editing a comment of another author |
+
+Both responses use the common `Error` object with `code` and `message` properties.

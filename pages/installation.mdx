@@ -1,0 +1,75 @@
+---
+title: Installation
+description: How to install and start using the Blog Platform Python SDK.
+---
+
+# Installation
+
+The **Blog Platform SDK** is a Python client library for the Blog Platform REST API.
+It was generated from the [OpenAPI document](/api) of this site with
+[OpenAPI Generator](https://openapi-generator.tech/) (`python` generator, version 7.28.0)
+and is stored in its own Git repository:
+
+`https://github.com/YOUR_USERNAME/blog-platform-sdk-python`
+
+## Requirements
+
+- Python **3.11** or newer
+- `pip`
+- Git (to install the package straight from GitHub)
+
+## Install from GitHub
+
+```bash
+pip install git+https://github.com/YOUR_USERNAME/blog-platform-sdk-python.git
+```
+
+Or clone the repository and install it locally:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/blog-platform-sdk-python.git
+cd blog-platform-sdk-python
+pip install .
+```
+
+## Quick start
+
+```python
+import blog_platform_sdk as sdk
+
+configuration = sdk.Configuration(host="https://api.blogplatform.example/v1")
+
+with sdk.ApiClient(configuration) as client:
+    articles = sdk.ArticlesApi(client)
+
+    # Public request: the list of published articles
+    page = articles.list_articles(status=sdk.ArticleStatus.PUBLISHED, per_page=5)
+    for article in page.items:
+        print(article.id, article.title, article.views)
+```
+
+Requests that change data need an access token, see [Authorization](/authorization).
+
+## Main classes
+
+| Class | Purpose |
+|-------|---------|
+| `ArticlesApi` | Create, read, update, delete, publish and archive articles |
+| `CommentsApi` | Add, read, edit, delete and like comments |
+| `StatisticsApi` | Aggregated platform statistics |
+| `Article`, `ArticleCreate`, `ArticleUpdate`, `ArticleStatus` | Article models |
+| `Comment`, `CommentCreate`, `CommentUpdate` | Comment models |
+| `Configuration`, `ApiClient` | Server address, authorization, HTTP client |
+
+## Regenerating the SDK
+
+If the OpenAPI document changes, regenerate the client with the same command:
+
+```bash
+openapi-generator-cli generate \
+  -i openapi.yaml \
+  -g python \
+  -o blog-platform-sdk-python \
+  --package-name blog_platform_sdk \
+  --additional-properties=projectName=blog-platform-sdk,packageVersion=1.0.0
+```
