@@ -4,8 +4,8 @@ REST API of an educational **blog platform** (entities `Article`, `Comment`), de
 [OpenAPI 3.0.3](apis/openapi.yaml) and published as a documentation site built with
 [Zudoku](https://zudoku.dev/).
 
-- Site: https://YOUR_USERNAME.github.io/blog-platform-api-docs/
-- Python SDK: https://github.com/YOUR_USERNAME/blog-platform-sdk-python
+- Site: https://KaydoSan-droid.github.io/blog-platform-api-docs/
+- Python SDK: https://github.com/KaydoSan-droid/blog-platform-sdk-python
 
 ## Structure
 
@@ -34,7 +34,7 @@ npm run build      # static site in dist/blog-platform-api-docs
 1. Create a repository named `blog-platform-api-docs` and push this project to the `main` branch.
 2. In the repository: **Settings -> Pages -> Build and deployment -> Source: GitHub Actions**.
 3. The workflow `Deploy docs to GitHub Pages` builds the site and publishes it at
-   `https://YOUR_USERNAME.github.io/blog-platform-api-docs/`.
+   `https://KaydoSan-droid.github.io/blog-platform-api-docs/`.
 
 If the repository has another name, change `basePath` in `zudoku.config.tsx` and the artifact
 `path` (`dist/<repo-name>`) in `.github/workflows/deploy.yml`.
